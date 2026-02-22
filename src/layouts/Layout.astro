@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+interface Props {
+  title?: string;
+  description?: string;
+  currentPage?: 'home' | 'install' | 'usage' | 'api';
+  version?: string;
+}
+
+const { title = 'PullPlan Calendar Demo', description = 'A demo calendar built with Astro and React', currentPage, version = 'v0.1.1' } = Astro.props;
+const libVersion = '0.1.1';
+const versionBadge = `v${libVersion}`;
+const githubUrl = 'https://github.com';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="flex min-h-dvh flex-col">
+      <nav class="sticky top-0 z-100 border-b border-gray-200 bg-white px-4 py-4 min-h-14 sm:px-6" aria-label="Main">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 ">
+          <div class="flex flex-col gap-0.5">
+            <a href="/" class="text-base font-semibold tracking-tight text-neutral-900 no-underline hover:opacity-80">PullPlan Calendar</a>
+          </div>
+          <div class="flex items-center gap-1">
+            <a href="/" class:list={['rounded-lg px-2 py-1.5 text-xs font-medium no-underline transition-colors sm:px-3.5 sm:py-2 sm:text-sm cursor-pointer', currentPage === 'home' ? 'bg-neutral-900 text-white hover:bg-neutral-800' : 'text-gray-600 hover:bg-gray-100 hover:text-neutral-900']}>Home</a>
+            <a href="/install" class:list={['rounded-lg px-2 py-1.5 text-xs font-medium no-underline transition-colors sm:px-3.5 sm:py-2 sm:text-sm cursor-pointer', currentPage === 'install' ? 'bg-neutral-900 text-white hover:bg-neutral-800' : 'text-gray-600 hover:bg-gray-100 hover:text-neutral-900']}>Install</a>
+            <a href="/usage" class:list={['rounded-lg px-2 py-1.5 text-xs font-medium no-underline transition-colors sm:px-3.5 sm:py-2 sm:text-sm cursor-pointer', currentPage === 'usage' ? 'bg-neutral-900 text-white hover:bg-neutral-800' : 'text-gray-600 hover:bg-gray-100 hover:text-neutral-900']}>Usage & Examples</a>
+            <a href="/api" class:list={['rounded-lg px-2 py-1.5 text-xs font-medium no-underline transition-colors sm:px-3.5 sm:py-2 sm:text-sm cursor-pointer', currentPage === 'api' ? 'bg-neutral-900 text-white hover:bg-neutral-800' : 'text-gray-600 hover:bg-gray-100 hover:text-neutral-900']}>API</a>
+          </div>
+        </div>
+      </nav>
+      <div class="min-h-0 flex-1 overflow-y-auto">
+        <slot />
+      </div>
+      <footer class="w-full border-t border-gray-200 bg-white px-4 py-4 text-[0.8125rem] text-gray-500 sm:flex-row sm:items-center sm:px-6 sm:py-5">
+       <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 ">
+         <span class="text-gray-500">v{libVersion}</span>
+         <a href={githubUrl} class="cursor-pointer inline-flex items-center gap-1.5 text-gray-500 no-underline hover:text-neutral-900" target="_blank" rel="noopener noreferrer">
+           GitHub
+           <svg class="size-3 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+         </a>
+       </div>
+      </footer>
+    </div>
+  </body>
+</html>

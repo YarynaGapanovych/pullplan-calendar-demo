@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+---
+
+<Layout title="Install — PullPlan Calendar" description="How to install PullPlan Calendar" currentPage="install">
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <Header title="Install" subtitle="Add PullPlan Calendar to your project." />
+    <section>
+      <h2 class="mb-3 mt-8 text-xl font-semibold first:mt-0">Package manager</h2>
+      <p class="mb-4 text-gray-600">Install the package with npm, pnpm, or yarn:</p>
+      <pre class="mb-6 overflow-x-auto rounded-lg bg-neutral-900 px-5 py-4 text-[0.9rem] text-gray-200"><code class="font-mono">npm install pull-plan-calendar
+# or
+pnpm add pull-plan-calendar
+# or
+yarn add pull-plan-calendar</code></pre>
+
+      <h2 class="mb-3 mt-8 text-xl font-semibold">Peer dependencies</h2>
+      <p class="mb-4 text-gray-600">PullPlan Calendar works with React. Make sure you have React and React DOM installed:</p>
+      <pre class="mb-6 overflow-x-auto rounded-lg bg-neutral-900 px-5 py-4 text-[0.9rem] text-gray-200"><code class="font-mono">npm install react react-dom</code></pre>
+
+      <h2 class="mb-3 mt-8 text-xl font-semibold">Optional: dayjs</h2>
+      <p class="mb-4 text-gray-600">For date handling, <code class="rounded bg-gray-200 px-1.5 py-0.5 text-[0.9em]">dayjs</code> is commonly used. Install it if your project uses it:</p>
+      <pre class="mb-6 overflow-x-auto rounded-lg bg-neutral-900 px-5 py-4 text-[0.9rem] text-gray-200"><code class="font-mono">npm install dayjs</code></pre>
+    </section>
+  </main>
+</Layout>

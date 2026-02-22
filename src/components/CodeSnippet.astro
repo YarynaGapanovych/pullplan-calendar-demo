@@ -1,0 +1,85 @@
+---
+interface Props {
+  code: string;
+}
+
+const { code } = Astro.props;
+const displayCode = code
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+---
+
+<div class="snippet-wrap">
+  <pre class="snippet-pre"><code class="snippet-code" set:html={displayCode} /></pre>
+  <button type="button" class="snippet-copy" data-code={code} aria-label="Copy code">
+    Copy
+  </button>
+</div>
+
+<script>
+  function initCopyButtons() {
+    document.querySelectorAll('.snippet-copy').forEach((btn) => {
+      if (btn.dataset.initialized) return;
+      btn.dataset.initialized = 'true';
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-code') || '';
+        navigator.clipboard.writeText(text).then(() => {
+          const label = btn.getAttribute('aria-label');
+          btn.textContent = 'Copied';
+          btn.setAttribute('aria-label', 'Copied to clipboard');
+          setTimeout(() => {
+            btn.textContent = 'Copy';
+            if (label) btn.setAttribute('aria-label', label);
+          }, 2000);
+        });
+      });
+    });
+  }
+  initCopyButtons();
+  document.addEventListener('astro:page-load', initCopyButtons);
+</script>
+
+<style>
+  .snippet-wrap {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #1c1e26;
+    border: 1px solid #2d3039;
+  }
+  .snippet-pre {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    padding-right: 4rem;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .snippet-code {
+    font-family: ui-monospace, 'SF Mono', Monaco, 'Cascadia Code', monospace;
+    color: #e6e6e6;
+  }
+  .snippet-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #9ca3af;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+  }
+  .snippet-copy:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .snippet-copy:active {
+    background: rgba(255, 255, 255, 0.16);
+  }
+</style>

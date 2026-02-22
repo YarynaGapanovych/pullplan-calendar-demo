@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Calendar from '../components/Calendar';
+
+const codeSample = `import { Calendar } from 'pull-plan-calendar';
+
+function App() {
+  const events = [
+    { id: '1', title: 'Meeting', start: new Date(), end: new Date() },
+  ];
+
+  return &lt;Calendar events={events} /&gt;;
+}`;
+---
+
+<Layout title="Usage — PullPlan Calendar" description="How to use PullPlan Calendar" currentPage="usage">
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <Header title="Usage" subtitle="Get started with PullPlan Calendar in your app." />
+    <section>
+      <h2 class="mb-3 mt-8 text-xl font-semibold first:mt-0">Basic setup</h2>
+      <p class="mb-4 text-gray-600">Import the calendar component and render it with your events:</p>
+      <pre class="mb-6 overflow-x-auto rounded-lg bg-neutral-900 px-5 py-4 text-[0.9rem] text-gray-200"><code class="font-mono" set:html={codeSample} /></pre>
+
+      <h2 class="mb-3 mt-8 text-xl font-semibold">With drag and drop</h2>
+      <p class="mb-4 text-gray-600">This demo uses <code class="rounded bg-gray-200 px-1.5 py-0.5 text-[0.9em]">@dnd-kit/core</code> for drag-and-drop. Wrap your app or calendar with the required providers and pass the right props to enable resizing and moving events.</p>
+
+      <h2 class="mb-3 mt-8 text-xl font-semibold">Live demo</h2>
+      <p class="mb-4 text-gray-600">Try the calendar below — drag and resize events.</p>
+    </section>
+    <Calendar client:load />
+    <section>
+      <h2 class="mb-3 mt-8 text-xl font-semibold">Customization</h2>
+      <p class="mb-4 text-gray-600">Refer to the <a href="/api" class="text-blue-600 no-underline hover:underline">API</a> page for props and options to customize the calendar view, time range, and event behavior.</p>
+    </section>
+  </main>
+</Layout>
